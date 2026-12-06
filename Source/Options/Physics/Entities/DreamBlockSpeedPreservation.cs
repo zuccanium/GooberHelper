@@ -54,11 +54,12 @@ namespace Celeste.Mod.GooberHelper.Options.Physics.Entities {
                 correctSpeed.Y *= -1f;
             
             else {
-                var dreamBlockType = self.dreamBlock.GetType().Name;
-                var data = DynamicData.For(self.dreamBlock);
-
+                var isFeatherDreamBlock = self.dreamBlock is { } dreamBlock
+                                          && dreamBlock.GetType().Name == "ConnectedDreamBlock"
+                                          && DynamicData.For(dreamBlock).Get<bool>("FeatherMode");
+                
                 //i know this is evil but also putting code to update the player speed to anything constant is evil too so it cancels out and its fine
-                self.Speed = dreamBlockType == "ConnectedDreamBlock" && data.Get<bool>("FeatherMode")
+                self.Speed = isFeatherDreamBlock
                     ? self.Speed.SafeNormalize() * correctSpeed.Length()
                     : correctSpeed;
             }
