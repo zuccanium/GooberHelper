@@ -15,8 +15,6 @@ namespace Celeste.Mod.GooberHelper.Triggers {
         private bool revertOnLeave;
         private bool revertOnDeath;
 
-        private bool entered;
-
         public GooberHelperOptions(EntityData data, Vector2 offset) : base(data, offset) {
             Changes = new OptionChanges(data);
 
