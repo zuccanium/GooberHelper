@@ -188,7 +188,7 @@
                 gooberhelper_option_DownwardsAirFrictionBehavior=Downwards Air Friction Behavior
                 gooberhelper_option_IgnoreForcemove=Ignore Forcemove
                 
-                gooberhelper_option_description_HalfGravityThreshold=Half Gravity Threshold
+                gooberhelper_option_HalfGravityThreshold=Half Gravity Threshold
 
             # ENTITIES
                 gooberhelper_option_RefillFreezeLength=Refill Freeze Length
