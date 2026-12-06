@@ -168,6 +168,7 @@
                 gooberhelper_option_AllowUpwardsCoyote=Allow Upwards Coyote
                 gooberhelper_option_AllDirectionDreamJumps=All Direction Dream Jumps
                 gooberhelper_option_AllowHoldableClimbjumping=Allow Holdable Climbjumping
+                gooberhelper_option_KeepDashAttackOnJump=Keep Dash Attack On Jump
 
             # DASHING
                 gooberhelper_option_VerticalDashSpeedPreservation=Vertical Dash Speed Preservation
@@ -272,6 +273,7 @@
                 gooberhelper_option_description_AllowUpwardsCoyote=yeah
                 gooberhelper_option_description_AllDirectionDreamJumps=yeah
                 gooberhelper_option_description_AllowHoldableClimbjumping=z
+                gooberhelper_option_description_KeepDashAttackOnJump=jankiest thing ever
             
             # DASHING
                 gooberhelper_option_description_VerticalDashSpeedPreservation=dashing if it were awesome

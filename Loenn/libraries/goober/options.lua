@@ -32,6 +32,7 @@ return {
 	"AllowUpwardsCoyote",
 	"AllDirectionDreamJumps",
 	"AllowHoldableClimbjumping",
+	"KeepDashAttackOnJump",
 
 	headers.categoryHeader("Dashing"),
 	headers.groupHeader("SpeedPreservation"),

@@ -24,6 +24,7 @@ namespace Celeste.Mod.GooberHelper.Options {
             AllowUpwardsCoyote,
             AllDirectionDreamJumps,
             AllowHoldableClimbjumping,
+            KeepDashAttackOnJump,
 
             //dashing
             VerticalDashSpeedPreservation,
