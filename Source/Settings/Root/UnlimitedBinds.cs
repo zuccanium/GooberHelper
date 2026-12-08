@@ -3,7 +3,6 @@ using System.Collections.Generic;
 using System.Reflection;
 using Celeste.Mod.GooberHelper.Attributes;
 using Celeste.Mod.GooberHelper.Attributes.Hooks;
-using Celeste.Mod.Helpers;
 using MonoMod.Cil;
 
 namespace Celeste.Mod.GooberHelper.Settings.Root {
@@ -15,21 +14,24 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
         public const int ArbitrarilyLargeAmount = int.MaxValue;
         
         // i hate hardcoding this but ¯\_(ツ)_/¯
+        // only used for resetting the max back to 
         public const int DefaultMaxBindings = 8;
 
         public const float MaxWidth = 900f;
 
-        // used by Render
+        // local to Render
         private static float cachedWidth;
-        private static int lineCount;
         private static int currentLine;
         
-        // used by RightWidth
-        private static int wrapCount;
+        // local to RightWidth
         private static float currentRowWidth;
         private static float wrappedWidth;
+        
+        // used by both
         private static List<float> lineWidths;
         
+        // only used to be changed by goober
+        // see the comment on updateBindCount
         private static readonly FieldInfo f_Input_MaxBindings
             = typeof(Input)
                 .GetField(nameof(Input.MaxBindings))!;
@@ -40,6 +42,10 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
             updateBindCount();
         }
 
+        // i know this sucks
+        // but
+        // something something jit optimization that explodes
+        // i think it could be removed in everest in favor of just overriding the value with int.MaxValue or something
         private static void updateBindCount()
             => f_Input_MaxBindings
                 .SetValue(
@@ -58,10 +64,10 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
 
         [OnHook]
         private static float patch_TextMenu_Setting_Height(On.Celeste.TextMenu.Setting.orig_Height orig, TextMenu.Setting self) {
-            // compute wrapCount
+            // compute wrapping information
             self.RightWidth();
             
-            return orig(self) * (1f + wrapCount);
+            return orig(self) * (lineWidths.Count);
         }
 
         [ILHook]
@@ -71,6 +77,10 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
             cursor.EmitLdarg0();
             cursor.EmitDelegate(resetStaticVariables);
             
+            // one for the texture rendering branch
+            // one for the string rendering branch
+            // both just match Vector2 constructors with a 0.0 y component
+            // which is conveniently the target
             for(var i = 0; i < 2; i++) {
                 if(cursor.TryGotoNext(MoveType.After,
                     instr => instr.MatchLdcR4(0),
@@ -82,6 +92,10 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
 
             cursor.Index = 0;
 
+            // hook util not emitted as a delegate
+            // loc3 is num1 which
+            // - gets initialized to this.RightWidth() before the loop
+            // - has the item width subtracted from it each iteration
             void emitUpdateOffset() {
                 cursor.EmitLdloc3();
                 cursor.EmitLdarg0();
@@ -105,8 +119,8 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
             return;
 
             static void resetStaticVariables(TextMenu.Setting self) {
+                // remember that calling RightWidth also calculates the shared static lineWidths field
                 cachedWidth = self.RightWidth();
-                lineCount = wrapCount;
                 currentLine = 0;
             }
 
@@ -114,7 +128,13 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
                 => texture.Width;
 
             static float updateOffset(float itemWidth, float offset, TextMenu.Setting self) {
+                // overflow happened
+                // should be < 0 and not <= 0 because yeah
+                // im trying to be really verbose with these comments 😭
                 if(GooberHelperModule.Settings.UnlimitedBinds && offset - itemWidth < 0) {
+                    // remember that its initialized to this.RightWidth() before the loop
+                    // cachedWidth is just a cached version of that
+                    // unless someone is emitting a delegate to override that initial assignment, this should be fine?
                     offset = cachedWidth;
                     
                     currentLine++;
@@ -125,20 +145,24 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
 
             static Vector2 overrideOffsetVector(Vector2 orig) {
                 if (GooberHelperModule.Settings.UnlimitedBinds) {
+                    // this measures the "indent" (?) on the left of the line
+                    // since the offset thing starts at the left, this offsets it and switches to right alignment 
                     orig.X += cachedWidth - lineWidths[currentLine];
-                    orig.Y = (currentLine - lineCount * 0.5f) * ActiveFont.LineHeight;
+                    
+                    // idk how to explain this one elegantly
+                    // yea
+                    orig.Y = (currentLine - (lineWidths.Count - 1) * 0.5f) * ActiveFont.LineHeight;
                 }
                 
                 return orig;
             }
         }
 
-        [OnHook]
-        private static float patch_TextMenu_Setting_RightWidth(On.Celeste.TextMenu.Setting.orig_RightWidth orig, TextMenu.Setting self)
-            => MathF.Min(MaxWidth, orig(self));
-        
         [ILHook]
         private static void patch_TextMenu_Setting_RightWidth(ILContext il) {
+            // this here hook makes RightWidth account for wrapping
+            // and it also outputs line width data into the static lineWidths field
+            
             var cursor = new ILCursor(il);
 
             cursor.EmitDelegate(resetStaticVariables);
@@ -147,9 +171,9 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
                 // theres a bunch of "num += [something]"s
                 // get go before the num += and yoink the [something]s
                 if(cursor.TryGotoNext(MoveType.AfterLabel,
-                       instr => instr.MatchAdd(),
-                       instr => instr.MatchStloc0()
-                   )) {
+                    instr => instr.MatchAdd(),
+                    instr => instr.MatchStloc0()
+                )) {
                     cursor.EmitDelegate(interceptWidth);
                     cursor.Index += 2;
                 }
@@ -163,14 +187,14 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
             return;
 
             static void resetStaticVariables() {
-                currentRowWidth = wrappedWidth = wrapCount = 0;
+                currentRowWidth = wrappedWidth = 0;
                 lineWidths = [];
             }
             
             static float interceptWidth(float orig) {
                 if(GooberHelperModule.Settings.UnlimitedBinds) {
+                    // overflow happened
                     if(currentRowWidth + orig > MaxWidth) {
-                        wrapCount++;
                         wrappedWidth = Math.Max(wrappedWidth, currentRowWidth);
                         lineWidths.Add(currentRowWidth);
                         currentRowWidth = 0;
@@ -186,6 +210,7 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
                 if(!GooberHelperModule.Settings.UnlimitedBinds)
                     return orig;
                 
+                // this isnt Entirely necessary but it avoids handling the exception case
                 lineWidths.Add(currentRowWidth);
 
                 return Math.Max(wrappedWidth, currentRowWidth);
