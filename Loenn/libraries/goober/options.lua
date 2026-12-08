@@ -57,6 +57,7 @@ return {
 	"WallboostSpeedIsOppositeSpeed",
 	"DownwardsAirFrictionBehavior",
 	"IgnoreForcemove",
+	"SwapMovementOrder",
 	
 	headers.groupHeader("AllowingThings"),
 	"HalfGravityThreshold",
