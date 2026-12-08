@@ -27,6 +27,8 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
         // used by RightWidth
         private static int wrapCount;
         private static float currentRowWidth;
+        private static float wrappedWidth;
+        private static List<float> lineWidths;
         
         private static readonly FieldInfo f_Input_MaxBindings
             = typeof(Input)
@@ -70,13 +72,11 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
             cursor.EmitDelegate(resetStaticVariables);
             
             for(var i = 0; i < 2; i++) {
-                if(cursor.TryGotoNext(MoveType.Before,
+                if(cursor.TryGotoNext(MoveType.After,
                     instr => instr.MatchLdcR4(0),
                     instr => instr.MatchNewobj<Vector2>()
                 )) {
-                    cursor.Index++;
-
-                    cursor.EmitDelegate(overrideYOffset);
+                    cursor.EmitDelegate(overrideOffsetVector);
                 }
             }
 
@@ -123,10 +123,14 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
                 return offset;
             }
 
-            static float overrideYOffset(float orig)
-                => GooberHelperModule.Settings.UnlimitedBinds
-                    ? (currentLine - lineCount * 0.5f) * ActiveFont.LineHeight
-                    : orig;
+            static Vector2 overrideOffsetVector(Vector2 orig) {
+                if (GooberHelperModule.Settings.UnlimitedBinds) {
+                    orig.X += cachedWidth - lineWidths[currentLine];
+                    orig.Y = (currentLine - lineCount * 0.5f) * ActiveFont.LineHeight;
+                }
+                
+                return orig;
+            }
         }
 
         [OnHook]
@@ -157,14 +161,18 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
             }
 
             return;
-            
-            static void resetStaticVariables()
-                => currentRowWidth = wrapCount = 0;
+
+            static void resetStaticVariables() {
+                currentRowWidth = wrappedWidth = wrapCount = 0;
+                lineWidths = [];
+            }
             
             static float interceptWidth(float orig) {
                 if(GooberHelperModule.Settings.UnlimitedBinds) {
                     if(currentRowWidth + orig > MaxWidth) {
                         wrapCount++;
+                        wrappedWidth = Math.Max(wrappedWidth, currentRowWidth);
+                        lineWidths.Add(currentRowWidth);
                         currentRowWidth = 0;
                     }
 
@@ -174,10 +182,14 @@ namespace Celeste.Mod.GooberHelper.Settings.Root {
                 return orig;
             }
 
-            static float overrideReturn(float orig)
-                => GooberHelperModule.Settings.UnlimitedBinds
-                    ? Math.Min(orig, MaxWidth)
-                    : orig;
+            static float overrideReturn(float orig) {
+                if(!GooberHelperModule.Settings.UnlimitedBinds)
+                    return orig;
+                
+                lineWidths.Add(currentRowWidth);
+
+                return Math.Max(wrappedWidth, currentRowWidth);
+            }
         }
     }
 }
