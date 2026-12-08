@@ -44,6 +44,7 @@ namespace Celeste.Mod.GooberHelper.Options {
             WallboostSpeedIsOppositeSpeed,
             DownwardsAirFrictionBehavior,
             IgnoreForcemove,
+            SwapMovementOrder,
             
             HalfGravityThreshold,
 
