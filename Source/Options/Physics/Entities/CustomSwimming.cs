@@ -120,6 +120,9 @@ namespace Celeste.Mod.GooberHelper.Options.Physics.Entities {
         }
 
         private static bool trySwimLaunch(Player player, PlayerExtensions.PlayerExtensionFields ext = null) {
+            if(!GetOptionBool(Option.CustomSwimming))
+                return false;
+            
             var thresholdOptionValue = GetOptionValue(Option.CustomSwimmingLaunchThreshold);
 
             if(thresholdOptionValue == (int)CustomSwimmingLaunchThreshold.Value.Off)
