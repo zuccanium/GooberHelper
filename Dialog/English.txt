@@ -128,6 +128,7 @@
     gooberhelper_enum_Both=Both
 
     gooberhelper_enum_Legacy=Legacy
+    gooberhelper_enum_Off=Off
     gooberhelper_enum_On=On
 
     gooberhelper_enum_SkipIntro=Skip Intro
@@ -162,6 +163,7 @@
                 gooberhelper_option_SwapHorizontalAndVerticalSpeedOnWalljump=Swap Horizontal And Vertical Speed on Wall Jump
                 gooberhelper_option_VerticalToHorizontalSpeedOnGroundJump=Vertical Speed To Horizontal Speed on Ground Jump
                 gooberhelper_option_CornerboostBlocksEverywhere=Cornerboost Blocks Everywhere
+                gooberhelper_option_HyperAndSuperWithDashAttackJump=Hyper And Super With Dash Attack Jump
                 
                 gooberhelper_option_AllDirectionHypersAndSupers=All Direction Hypers And Supers
                 gooberhelper_option_AllowUpwardsCoyote=Allow Upwards Coyote
@@ -186,6 +188,9 @@
                 gooberhelper_option_WallboostSpeedIsOppositeSpeed=Wall Boost Speed Is Always Opposite Speed
                 gooberhelper_option_DownwardsAirFrictionBehavior=Downwards Air Friction Behavior
                 gooberhelper_option_IgnoreForcemove=Ignore Forcemove
+                gooberhelper_option_SwapMovementOrder=Swap Movement Order
+                
+                gooberhelper_option_HalfGravityThreshold=Half Gravity Threshold
 
             # ENTITIES
                 gooberhelper_option_RefillFreezeLength=Refill Freeze Length
@@ -203,6 +208,9 @@
                 
                 gooberhelper_option_CustomFeathers=Custom Feathers
                 gooberhelper_option_CustomSwimming=Custom Swimming
+                gooberhelper_option_CustomSwimmingWalljumpSpeed=Custom Swimming Walljump Speed
+                gooberhelper_option_CustomSwimmingLaunchSpeed=Custom Swimming Launch Speed
+                gooberhelper_option_CustomSwimmingLaunchThreshold=Custom Swimming Launch Threshold
                 gooberhelper_option_LenientStunning=Lenient Stunning
                 gooberhelper_option_HoldableSpeedInheritanceHorizontal=Holdable Speed Inheritance Horizontal
                 gooberhelper_option_HoldableSpeedInheritanceVertical=Holdable Speed Inheritance Vertical
@@ -263,6 +271,7 @@
                 gooberhelper_option_description_SwapHorizontalAndVerticalSpeedOnWalljump=yeah
                 gooberhelper_option_description_VerticalToHorizontalSpeedOnGroundJump=works for hypers/supers too{n}Vertical = only converts your vertical speed{n}Magnitude = converts the magnitude of your speed
                 gooberhelper_option_description_CornerboostBlocksEverywhere=all tiles behave like vivhelper cornerboost blocks
+                gooberhelper_option_description_HyperAndSuperWithDashAttackJump=jumps will be replaced with hypers/supers if you have dash attack.{n}(physics -> dashing -> keep dash attack on collision is strongly recommended)
                 
                 gooberhelper_option_description_AllDirectionHypersAndSupers=you can demohyper/super with all dash directions{n}Ground = requires a solid or jumpthrough to work{n}Coyote = same as above it works with coyote time and extended variants jump count too{n}Coyote And Refill = same as above but it refills your dash when you extend (this is a 1f with normal coyote time)
                 gooberhelper_option_description_AllowUpwardsCoyote=yeah
@@ -287,6 +296,9 @@
                 gooberhelper_option_description_WallboostSpeedIsOppositeSpeed=wallboost speed dir is based on the opposite of your speed (on wallboost)
                 gooberhelper_option_description_DownwardsAirFrictionBehavior=slows you down less while fastfalling with more than max falling speed
                 gooberhelper_option_description_IgnoreForcemove=overrides the moveX forcemove override in the player update method
+                gooberhelper_option_description_SwapMovementOrder=swaps player movement order from horizontal -> vertical to vertical -> horizontal
+                
+                gooberhelper_option_description_HalfGravityThreshold=changes the threshold where holding jump can half gravity
             
             # ENTITIES
                 gooberhelper_option_description_RefillFreezeLength=hi clantis
@@ -304,6 +316,9 @@
                 
                 gooberhelper_option_description_CustomFeathers=they preserve speed and rounce{n}Keep Intro = they will preserve your speed but not skip the slowdown intro{n}Skip Intro = they will skip the slowdown intro
                 gooberhelper_option_description_CustomSwimming=the effects of aquaculture on our industrialized society
+                gooberhelper_option_description_CustomSwimmingWalljumpSpeed=how much speed water walljumps from Custom Swimming give you (and if they should function at all)
+                gooberhelper_option_description_CustomSwimmingLaunchSpeed=how much speed water surface launches from Custom Swimming give you
+                gooberhelper_option_description_CustomSwimmingLaunchThreshold=how much speed is required for water surface launches from Custom Swimming{n}(and if they should function at all)
                 gooberhelper_option_description_LenientStunning=removes the 1/3 from spinner/lightning stunning
                 gooberhelper_option_description_HoldableSpeedInheritanceHorizontal=percent of player horizontal speed that a holdable should inherit when thrown
                 gooberhelper_option_description_HoldableSpeedInheritanceVertical=percent of player vertical speed that a holdable should inherit when thrown

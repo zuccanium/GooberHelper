@@ -26,6 +26,7 @@ return {
 	"SwapHorizontalAndVerticalSpeedOnWalljump",
 	"VerticalToHorizontalSpeedOnGroundJump: [None|Vertical|Magnitude]",
 	"CornerboostBlocksEverywhere",
+	"HyperAndSuperWithDashAttackJump",
 
 	headers.groupHeader("AllowingThings"),
 	"AllDirectionHypersAndSupers: [None|RequireGround|WorkWithCoyoteTimeAndDontRefill|WorkWithCoyoteTime]",
@@ -56,6 +57,10 @@ return {
 	"WallboostSpeedIsOppositeSpeed",
 	"DownwardsAirFrictionBehavior",
 	"IgnoreForcemove",
+	"SwapMovementOrder",
+	
+	headers.groupHeader("AllowingThings"),
+	"HalfGravityThreshold",
 	
 	headers.categoryHeader("Entities"),
 	headers.groupHeader("Special"),
@@ -76,6 +81,9 @@ return {
 	headers.groupHeader("NewThings"),
 	"CustomFeathers: [None|KeepIntro|SkipIntro]",
 	"CustomSwimming",
+	"CustomSwimmingWalljumpSpeed: [number|Off]",
+	"CustomSwimmingLaunchSpeed: [number]",
+	"CustomSwimmingLaunchThreshold: [number|Off]",
 	"LenientStunning",
 	"HoldableSpeedInheritanceHorizontal: [number|None|MatchPlayer]",
 	"HoldableSpeedInheritanceVertical: [number|None|MatchPlayer]",

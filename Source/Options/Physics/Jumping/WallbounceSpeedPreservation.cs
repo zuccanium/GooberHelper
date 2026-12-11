@@ -1,4 +1,5 @@
 using Celeste.Mod.GooberHelper.Attributes;
+using Celeste.Mod.GooberHelper.Extensions;
 
 namespace Celeste.Mod.GooberHelper.Options.Physics.Jumping {
     [GooberHelperOption]
@@ -9,7 +10,7 @@ namespace Celeste.Mod.GooberHelper.Options.Physics.Jumping {
             
             player.Speed.X = Utils.SignedAbsMax(
                 player.Speed.X,
-                player.beforeDashSpeed.X
+                player.GetExtensionFields().BeforeDashSpeedConserved.X
             );
         }
     }

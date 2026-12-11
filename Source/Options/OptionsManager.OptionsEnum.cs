@@ -19,6 +19,7 @@ namespace Celeste.Mod.GooberHelper.Options {
             SwapHorizontalAndVerticalSpeedOnWalljump,
             VerticalToHorizontalSpeedOnGroundJump,
             CornerboostBlocksEverywhere,
+            HyperAndSuperWithDashAttackJump,
 
             AllDirectionHypersAndSupers,
             AllowUpwardsCoyote,
@@ -43,6 +44,9 @@ namespace Celeste.Mod.GooberHelper.Options {
             WallboostSpeedIsOppositeSpeed,
             DownwardsAirFrictionBehavior,
             IgnoreForcemove,
+            SwapMovementOrder,
+            
+            HalfGravityThreshold,
 
             //entities
             RefillFreezeLength,
@@ -60,6 +64,9 @@ namespace Celeste.Mod.GooberHelper.Options {
 
             CustomFeathers,
             CustomSwimming,
+            CustomSwimmingWalljumpSpeed,
+            CustomSwimmingLaunchSpeed,
+            CustomSwimmingLaunchThreshold,
             LenientStunning,
             HoldableSpeedInheritanceHorizontal,
             HoldableSpeedInheritanceVertical,
