@@ -100,7 +100,8 @@ namespace Celeste.Mod.GooberHelper.Triggers.LegacyOptionTriggers.LegacySquaredOp
             SetOptionValue(Option.ShowActiveOptions, ShowActiveSettings ? 1 : 0, OptionSetter.Map);
 
             //backwards compatibility!!!!
-            SetOptionValue(Option.UpwardsJumpSpeedPreservationThreshold, VerticalDashSpeedPreservationValue ? 240 : OptionsManager.OptionToInstance[Option.UpwardsJumpSpeedPreservationThreshold].DefaultValue, OptionSetter.Map);
+            //the small addition is to account for the old behavior using a > while the new uses a >=
+            SetOptionValue(Option.UpwardsJumpSpeedPreservationThreshold, VerticalDashSpeedPreservationValue ? 240.00001f : OptionsManager.OptionToInstance[Option.UpwardsJumpSpeedPreservationThreshold].DefaultValue, OptionSetter.Map);
         }
     }
 }

@@ -62,10 +62,12 @@ namespace Celeste.Mod.GooberHelper.Options.GeneralHooks {
         private static void setConservedSpeed(Player player) {
             var extraThing = Vector2.Zero;
 
-            if(Math.Abs(normalEndWallSpeedRetained) > Math.Abs(player.wallSpeedRetained) && normalEndWallSpeedRetentionTimer > 0f)
+            if(normalEndWallSpeedRetentionTimer > 0f)
                 extraThing = new Vector2(normalEndWallSpeedRetained, 0);
-
-            player.GetExtensionFields().BeforeDashSpeedConserved = player.GetConservedSpeed(null, extraThing);
+            
+            var ext = player.GetExtensionFields();
+            
+            ext.BeforeDashSpeedConserved = player.GetConservedSpeed(ext, extraThing);
         }
 
         private static void setOriginalDashSpeed(Vector2 orig)
