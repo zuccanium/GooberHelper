@@ -34,6 +34,7 @@ namespace Celeste.Mod.GooberHelper.Extensions {
             public float PlayerRotation = 0f;
 
             public int StackedUltras = 0;
+            public bool IsDashFrozen = false;
 
             public PlayerExtensionFields()
                 => Utils.Log("CREATING EXTENSION FIELDS!!!");

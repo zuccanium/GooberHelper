@@ -26,13 +26,16 @@ namespace Celeste.Mod.GooberHelper.Options.GeneralHooks {
             }
         }
 
-        private static void setOriginalSpeed(Player player)
-            => originalSpeed = player.GetConservedSpeed(
-                null,
-                player.Speed == Vector2.Zero
-                    ? player.beforeDashSpeed
+        private static void setOriginalSpeed(Player player) {
+            var ext = player.GetExtensionFields();
+            
+            originalSpeed = player.GetConservedSpeed(
+                ext,
+                ext.IsDashFrozen
+                    ? ext.BeforeDashSpeedConserved
                     : Vector2.Zero
             );
+        }
 
         private static void setPlayerSpeed(Player player) {
             if(player.Ducking)
