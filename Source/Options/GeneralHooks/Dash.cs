@@ -1,4 +1,5 @@
 using System;
+using System.Reflection;
 using Celeste.Mod.GooberHelper.Attributes.Hooks;
 using Celeste.Mod.GooberHelper.Extensions;
 using Celeste.Mod.GooberHelper.Options.Physics.Dashing;
@@ -11,10 +12,20 @@ namespace Celeste.Mod.GooberHelper.Options.GeneralHooks {
         private static Vector2 originalDashSpeed;
         private static float normalEndWallSpeedRetained;
         private static float normalEndWallSpeedRetentionTimer;
+        
+        private static FieldInfo f_SaveData_Instance = typeof(SaveData).GetField(nameof(SaveData.Instance), BindingFlags.Public | BindingFlags.Static);
 
         [ILHook]
         private static void patch_Player_DashCoroutine(ILContext il) {
             var cursor = new ILCursor(il);
+
+            //this is right after the yield null (freeze period at the start of a dash)
+            if(cursor.TryGotoNextBestFit(MoveType.AfterLabel,
+                instr => instr.MatchLdsfld(f_SaveData_Instance)
+            )) {
+                cursor.EmitLdloc1();
+                cursor.EmitDelegate(resetDashFreezeFlag);
+            }
 
             if(cursor.TryGotoNextBestFit(MoveType.After, 0x20,
                 instr => instr.MatchLdloc2(),
@@ -45,6 +56,14 @@ namespace Celeste.Mod.GooberHelper.Options.GeneralHooks {
             cursor.EmitLdarg0();
             cursor.EmitDelegate(setConservedSpeed);
         }
+        
+        [ILHook]
+        private static void patch_Player_DashEnd(ILContext il) {
+            var cursor = new ILCursor(il);
+
+            cursor.EmitLdarg0();
+            cursor.EmitDelegate(resetDashFreezeFlag);
+        }
 
         [OnHook]
         private static void patch_Player_NormalEnd(On.Celeste.Player.orig_NormalEnd orig, Player self) {
@@ -59,6 +78,9 @@ namespace Celeste.Mod.GooberHelper.Options.GeneralHooks {
             orig(self);
         }
 
+        private static void resetDashFreezeFlag(Player player)
+            => player.GetExtensionFields().IsDashFrozen = false;
+
         private static void setConservedSpeed(Player player) {
             var extraThing = Vector2.Zero;
 
@@ -68,6 +90,7 @@ namespace Celeste.Mod.GooberHelper.Options.GeneralHooks {
             var ext = player.GetExtensionFields();
             
             ext.BeforeDashSpeedConserved = player.GetConservedSpeed(ext, extraThing);
+            ext.IsDashFrozen = true;
         }
 
         private static void setOriginalDashSpeed(Vector2 orig)
