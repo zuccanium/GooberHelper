@@ -3,14 +3,21 @@ GooberHelper is a helper mod for Celeste that adds variant-like physics and visu
 
 ## demos
 <details>
-  <summary>demo of new features recorded in august 2025 (expand me)</summary>
+  <summary>demo of earliest features with a tool assisted speedrun of a vanilla Celeste segment (expand me)</summary>
+
+  https://github.com/user-attachments/assets/aacd5766-405d-44a9-a13a-38e68e802a77
+
+</details>
+
+<details>
+  <summary>demo of new features recorded in august 2025 (expand me too)</summary>
 
   https://github.com/user-attachments/assets/94643343-9d08-46db-8b67-1592fd643b6e
   
 </details>
 
 <details>
-  <summary>swimming demo recorded by <a href="https://gamebanana.com/members/3097622">Nebulae</a> (expand me too)</summary>
+  <summary>swimming demo recorded by <a href="https://gamebanana.com/members/3097622">Nebulae</a> (expand me three)</summary>
 
   https://github.com/user-attachments/assets/f5e17e78-cd5e-4562-959a-cfab2161d781
   
