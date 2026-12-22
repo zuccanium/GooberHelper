@@ -2,6 +2,11 @@
 GooberHelper is a helper mod for Celeste that adds variant-like physics and visual options to the game. both mappers and players can control these options to expand what's possible to do in Celeste.
 
 ## features
+
+here are video demos of the mod in action! the first one was submitted by [Nebulae](https://gamebanana.com/members/3097622).
+https://github.com/user-attachments/assets/f5e17e78-cd5e-4562-959a-cfab2161d781
+https://github.com/user-attachments/assets/94643343-9d08-46db-8b67-1592fd643b6e
+
 below is a very high level overview of what this mod does. the in-game options menu has short descriptions for each option, and each entity should have a basic labeling for the [Lönn editor](https://github.com/CelestialCartographers/Loenn). in the future, [the wiki](https://github.com/zuccanium/GooberHelper/wiki) will have further documentation, but for now, feel free to ask me about stuff personally.
 
 ### options
