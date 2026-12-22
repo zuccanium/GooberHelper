@@ -1,4 +1,6 @@
 # GooberHelper ≽^•⩊•^≼
+[![GooberHelper build test](https://github.com/zuccanium/GooberHelper/actions/workflows/run-tests.yaml/badge.svg)](https://github.com/zuccanium/GooberHelper/actions/workflows/run-tests.yaml)
+
 GooberHelper is a helper mod for Celeste that adds variant-like physics and visual options to the game. both mappers and players can control these options to expand what's possible to do in Celeste.
 
 ## demos
