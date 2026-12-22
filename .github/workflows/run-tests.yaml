@@ -1,0 +1,64 @@
+# copied from a github action in another one of my repositories
+# https://github.com/zuccanium/Zuh/blob/main/.github/workflows/run-tests.yaml
+
+# this file also takes stuff from https://github.com/CommunalHelper/CommunalHelper/blob/dev/.github/workflows/build-push.yml
+# because setting up celeste mod unit tests is very uncommon and therefore undocumented afaik 
+
+name: GooberHelper build test
+
+on:
+  push:
+    branches:
+      - "*"
+  pull_request:
+    branches:
+      - "*"
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: check out code
+        uses: actions/checkout@v7
+      
+      # stolen from CommunalHelper {
+      - name: download Everest lib-stripped release asset from GitHub
+        uses: duhow/download-github-release-assets@v1
+        with:
+          repository: EverestAPI/Everest
+          release-id: latest
+          files: lib-stripped.zip
+      
+      - name: unzip lib-stripped.zip
+        run: unzip lib-stripped.zip
+      # }
+
+      # act (the thing used for local testing) gets upset without this
+      - name: install ICU for act runner
+        if: ${{ env.ACT == 'true' }}
+        run: sudo apt-get update && sudo apt-get install -y libicu-dev
+
+      - name: setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: "8.x"
+
+      - name: restore
+        run: dotnet restore
+
+      - name: build
+        run: dotnet build --no-restore --configuration Release
+        env:
+          # stolen from VidPlayer because the CommunalHelper one just doesn't work
+          CelestePrefix: ${{ github.workspace }}/lib-stripped
+      
+      # i would love to run unit tests but i dont HAVE any because there's no FRAMEWORK for unit testing Celeste mods
+      # ISDAJFADSJL;IKALKJUHJlkujashdflgahdsuf
+      # 😭
+      
+      - name: upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: main
+          path: Source/bin/Release/net8.0
